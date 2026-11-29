@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sida Dai (戴思达)</title>
+  <meta name="description" content="Sida Dai (戴思达) - Academic & Engineering Homepage. Incoming M.S. Student at Nankai University." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #1a1a1a;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1e3a5f;
+      --accent-hover: #0f2544;
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --max-w: 800px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-weight: 600;
+      font-size: 15.5px;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .nav-brand:hover {
+      text-decoration: none;
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #ffffff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 44px 24px 72px;
+    }
+
+    /* Hero / Bio */
+    .hero {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 36px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .hero-bio {
+      color: var(--text);
+      margin-bottom: 16px;
+      text-align: justify;
+    }
+
+    .status-note {
+      display: inline-block;
+      font-size: 13.5px;
+      color: var(--accent);
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      padding: 6px 12px;
+      margin-bottom: 18px;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 14px;
+      align-items: center;
+    }
+
+    .links-row a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+
+    .links-sep {
+      color: #d1d5db;
+      user-select: none;
+    }
+
+    .hero-avatar {
+      width: 132px;
+      flex-shrink: 0;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    /* Sections */
+    section {
+      padding-top: 30px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #111827;
+      padding-bottom: 7px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      letter-spacing: 0.01em;
+    }
+
+    /* News */
+    .news-list {
+      list-style: none;
+    }
+
+    .news-list li {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 8px;
+      font-size: 14.5px;
+    }
+
+    .news-date {
+      flex-shrink: 0;
+      width: 72px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 20px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      font-size: 15.5px;
+      color: #111827;
+    }
+
+    .entry-date {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .entry-bullets {
+      margin-top: 7px;
+      padding-left: 18px;
+      color: var(--text);
+      font-size: 14.5px;
+    }
+
+    .entry-bullets li {
+      margin-bottom: 5px;
+    }
+
+    /* Publication card (clean academic) */
+    .pub-title {
+      font-weight: 600;
+      font-size: 15.5px;
+      color: #111827;
+      line-height: 1.45;
+    }
+
+    .pub-authors {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .pub-venue {
+      font-size: 13.5px;
+      color: var(--accent);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .pub-actions {
+      margin-top: 8px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      font-size: 12.5px;
+      padding: 2px 9px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .abstract-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+
+    .abstract-box.open {
+      display: block;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+
+    .skill-row strong {
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      padding: 2px 9px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      border-radius: 3px;
+    }
+
+    /* Honors */
+    .honor-list {
+      list-style: none;
+      font-size: 14.5px;
+    }
+
+    .honor-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .honor-date {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    footer {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Language switching */
+    html[lang="zh-CN"] .lang-en { display: none !important; }
+    html[lang="en"] .lang-zh { display: none !important; }
+
+    @media (max-width: 640px) {
+      .hero {
+        flex-direction: column-reverse;
+        gap: 20px;
+      }
+      .hero-avatar {
+        width: 104px;
+      }
+      .nav-links {
+        gap: 12px;
+        font-size: 13px;
+      }
+      .nav-links a.hide-sm {
+        display: none;
+      }
+      .honor-list li {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">
+        <span class="lang-zh">戴思达 · Sida Dai</span>
+        <span class="lang-en">Sida Dai</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#education">
+          <span class="lang-zh">教育背景</span>
+          <span class="lang-en">Education</span>
+        </a>
+        <a href="#research">
+          <span class="lang-zh">科研经历</span>
+          <span class="lang-en">Research</span>
+        </a>
+        <a href="#projects">
+          <span class="lang-zh">项目经历</span>
+          <span class="lang-en">Projects</span>
+        </a>
+        <a href="#honors" class="hide-sm">
+          <span class="lang-zh">荣誉获奖</span>
+          <span class="lang-en">Honors</span>
+        </a>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN / 中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Bio -->
+    <div class="hero">
+      <div class="hero-text">
+        <h1>
+          <span class="lang-zh">戴思达 <span style="font-weight:400; font-size:20px; color:#6b7280;">Sida Dai</span></span>
+          <span class="lang-en">Sida Dai <span style="font-weight:400; font-size:20px; color:#6b7280;">戴思达</span></span>
+        </h1>
+
+        <div class="hero-subtitle">
+          <span class="lang-zh">中国石油大学（华东）数据科学与大数据技术（实验班）本科 · <strong>南开大学 2027 级准硕士研究生</strong></span>
+          <span class="lang-en">B.Eng. Senior at China University of Petroleum (East China) · <strong>Incoming M.S. Student at Nankai University (2027)</strong></span>
+        </div>
+
+        <p class="hero-bio lang-zh">
+          我是戴思达，目前就读于中国石油大学（华东）理学院数据科学与大数据技术（理科实验班），已获推免资格将于 2027 年 9 月入学南开大学攻读硕士学位。本科期间加入网络空间安全新技术团队，跟随刘建航副教授开展科研工作。研究与工程兴趣集中在<strong>自然语言处理（少样本学习、提示学习）、图去噪与信息传播、内容安全与风控算法</strong>，以及<strong>实时视频流目标检测与 AI 数据工程</strong>。
+        </p>
+        <p class="hero-bio lang-en">
+          I am a senior undergraduate in Data Science and Big Data Technology (Honors Experimental Class) at China University of Petroleum (East China), and an incoming Master's student at Nankai University (starting Sept. 2027). I conduct undergraduate research in the Network &amp; Cyberspace Security New Technology Group under Assoc. Prof. Jianhang Liu. My research and engineering interests focus on <strong>NLP (Few-Shot &amp; Prompt Learning), Graph Denoising &amp; Selective Propagation, Content Safety / Risk Control</strong>, as well as <strong>Real-Time Computer Vision and AI Data Pipelines</strong>.
+        </p>
+
+        <div class="status-note">
+          <span class="lang-zh">目前寻找 AI 算法 / 内容安全 / 数据评测方向日常实习，可立即到岗，连续全职实习 3–6 个月。</span>
+          <span class="lang-en">Actively seeking a 3–6 month full-time internship in AI Algorithms, Content Safety, or LLM Data/Eval (available immediately).</span>
+        </div>
+
+        <div class="links-row">
+          <a href="mailto:2309060415@upc.edu.cn">Email</a>
+          <span class="links-sep">/</span>
+          <a href="https://github.com/daistar2" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-avatar">
+        <img src="assets/avatar.jpg" alt="Sida Dai" />
+      </div>
+    </div>
+
+    <!-- News -->
+    <section id="news">
+      <h2>
+        <span class="lang-zh">近期动态</span>
+        <span class="lang-en">News</span>
+      </h2>
+      <ul class="news-list">
+        <li>
+          <span class="news-date">2026.11</span>
+          <span class="lang-zh">完成大四主要课程，目前可立即到岗参加 3–6 个月 AI 算法 / 数据评测日常实习。</span>
+          <span class="lang-en">Available immediately for a 3–6 month full-time internship in AI algorithms, vision, or data/evaluation.</span>
+        </li>
+        <li>
+          <span class="news-date">2026.09</span>
+          <span class="lang-zh">获得推免录取资格，将于 2027 年 9 月进入<strong>南开大学</strong>攻读硕士研究生。</span>
+          <span class="lang-en">Admitted to <strong>Nankai University</strong> as an incoming M.S. student (recommended exemption).</span>
+        </li>
+        <li>
+          <span class="news-date">2026.05</span>
+          <span class="lang-zh">获得 2026 年美国大学生数学建模竞赛 <strong>Meritorious Winner（M 奖）</strong>。</span>
+          <span class="lang-en">Awarded <strong>Meritorious Winner</strong> in the 2026 Mathematical Contest in Modeling (MCM).</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2>
+        <span class="lang-zh">教育背景</span>
+        <span class="lang-en">Education</span>
+      </h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">
+            <span class="lang-zh">南开大学（985）</span>
+            <span class="lang-en">Nankai University</span>
+          </span>
+          <span class="entry-date">
+            <span class="lang-zh">2027.09 入学</span>
+            <span class="lang-en">Incoming Sept. 2027</span>
+          </span>
+        </div>
+        <div class="entry-sub">
+          <span class="lang-zh">硕士研究生（已推免录取）</span>
+          <span class="lang-en">M.S. Student (Admitted via Recommended Exemption)</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">
+            <span class="lang-zh">中国石油大学（华东）（211）</span>
+            <span class="lang-en">China University of Petroleum (East China)</span>
+          </span>
+          <span class="entry-date">2023.09 – 2027.06</span>
+        </div>
+        <div class="entry-sub">
+          <span class="lang-zh">数据科学与大数据技术（理科实验班）· 本科 ｜ GPA：3.71 / 5.0 ｜ CET-4 (532), CET-6 (431)</span>
+          <span class="lang-en">B.Eng. in Data Science and Big Data Technology (Experimental Class) · GPA: 3.71 / 5.0</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>
+            <span class="lang-zh"><strong>核心高分课程：</strong>概率论与数理统计（97）、并行计算与分布式计算（97）、大数据管理（97）、离散数学（96）、应用统计学（95）、数据库原理与应用（94）、机器学习（92）、时间序列分析（92）、大数据分析与挖掘（91）、计算智能与模式识别（90）。</span>
+            <span class="lang-en"><strong>Selected Coursework:</strong> Probability &amp; Statistics (97), Parallel &amp; Distributed Computing (97), Big Data Management (97), Discrete Mathematics (96), Applied Statistics (95), Database Systems (94), Machine Learning (92), Time Series Analysis (92), Big Data Mining (91), Computational Intelligence &amp; Pattern Recognition (90).</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research">
+      <h2>
+        <span class="lang-zh">科研经历</span>
+        <span class="lang-en">Research</span>
+      </h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="pub-title">Silence is Golden: Selective Propagation via Silent Nodes for Few-Shot Fake News Detection</span>
+          <span class="entry-date">2025.09 – <span class="lang-zh">至今</span><span class="lang-en">Present</span></span>
+        </div>
+        <div class="pub-authors">
+          <strong>Sida Dai</strong> et al. ·
+          <span class="lang-zh">网络空间安全新技术团队（导师：刘建航副教授）</span>
+          <span class="lang-en">Network &amp; Cyberspace Security New Technology Group (Advisor: Assoc. Prof. Jianhang Liu)</span>
+        </div>
+        <div class="pub-venue">
+          <span class="lang-zh">拟投稿 ACL ARR</span>
+          <span class="lang-en">Manuscript in preparation for ACL ARR</span>
+        </div>
+
+        <ul class="entry-bullets">
+          <li>
+            <span class="lang-zh">针对极低资源下提示学习易受语义模糊与标签词偏差影响产生高噪声伪标签、且传统全图软标签传播导致噪声沿图拓扑级联放大的问题，提出基于锚点双种子集成的选择性传播框架 <strong>SPADE</strong>。</span>
+            <span class="lang-en">Proposed <strong>SPADE</strong> (Selective Propagation via Anchor-based Dual-seed Ensemble) to address high-noise pseudo-labels in few-shot prompt learning and cascading error amplification in full-graph soft-label propagation.</span>
+          </li>
+          <li>
+            <span class="lang-zh">将社交图结构用于噪声过滤与传播控制，利用双种子集成估计预测不确定性并结合类平衡 Top-K 筛选高置信度锚点节点；设计<strong>节点静默机制（Silent Nodes）</strong>，将未通过筛选的节点信号归零并仅参与被动信息聚合，从拓扑层面阻断噪声主动传播。</span>
+            <span class="lang-en">Repurposed social graph topology for noise filtering via dual-seed uncertainty estimation and class-balanced Top-K anchor selection, introducing <strong>Silent Nodes</strong> that zero out unverified signals to block active noise propagation while retaining passive aggregation.</span>
+          </li>
+          <li>
+            <span class="lang-zh">基于 PyTorch 在 PolitiFact、GossipCop 与 FANG 数据集上完成对比和消融实验，在 <strong>GossipCop 16-shot 设定下将准确率由 66.29% 提升至 83.81%（+17.52%）</strong>。</span>
+            <span class="lang-en">Evaluated on PolitiFact, GossipCop, and FANG with PyTorch; improved accuracy on <strong>GossipCop (16-shot) from 66.29% to 83.81% (+17.52%)</strong>.</span>
+          </li>
+        </ul>
+
+        <div class="pub-actions">
+          <button class="pill-btn" type="button" id="absBtn">
+            <span class="lang-zh">展开摘要</span>
+            <span class="lang-en">Abstract</span>
+          </button>
+        </div>
+
+        <div class="abstract-box" id="absBox">
+          <span class="lang-zh">极低资源条件下的提示学习虚假新闻检测易受语义模糊性与标签词偏差影响，导致初始伪标签存在大量噪声；传统基于图神经网络或软标签传播的增强方法对全图节点进行无差别传播，使初始预测误差沿社交图拓扑级联放大。本研究提出 SPADE 框架，以“质量重于数量”为核心原则，通过双种子集成量化预测不确定性，结合类平衡 Top-K 策略遴选高置信度锚点节点，并对低置信度节点施加静默机制，使其仅被动接收邻居聚合信息而不再向外扩散噪声，在多个公开虚假新闻基准数据集上取得了显著的性能提升。</span>
+          <span class="lang-en">Few-shot prompt-based fake news detection suffers from severe pseudo-label noise caused by semantic ambiguity and verbalizer bias. Conventional graph-enhanced propagation methods diffuse soft labels across all nodes indiscriminately, causing initial prediction errors to cascade through the social graph topology. We propose SPADE (Selective Propagation via Anchor-based Dual-seed Ensemble), which treats graph structure as a noise-filtering and propagation-control mechanism. By estimating prediction uncertainty via dual-seed ensembling and selecting class-balanced high-confidence anchors while silencing uncertain nodes during propagation, SPADE blocks active error diffusion and achieves substantial accuracy gains across PolitiFact, GossipCop, and FANG.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>
+        <span class="lang-zh">项目经历</span>
+        <span class="lang-en">Selected Projects</span>
+      </h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">
+            <span class="lang-zh">青岛市市场监督管理局“互联网+AI 监管”无感闭环监管平台</span>
+            <span class="lang-en">Qingdao Municipal Market Supervision "Internet + AI" Closed-Loop Supervision Platform</span>
+          </span>
+          <span class="entry-date">2026.02 – 2026.07</span>
+        </div>
+        <div class="entry-sub">
+          <span class="lang-zh">市级政企合作项目 · 后端开发与视觉数据模块</span>
+          <span class="lang-en">Municipal Government-Enterprise Project · Backend &amp; Vision Data Pipeline</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>
+            <span class="lang-zh">参与青岛市食品安全后厨监测与数据分析平台建设，基于监控视频流与机器视觉算法自动识别并抓拍未佩戴口罩、违规吸烟等异常行为，实现异常识别、实时预警与企业整改闭环管理。</span>
+            <span class="lang-en">Contributed to a municipal food-safety kitchen monitoring platform using live video streams and computer vision to detect violations (e.g., missing masks, smoking) with real-time alerts and remediation tracking.</span>
+          </li>
+          <li>
+            <span class="lang-zh">负责平台部分后端业务接口及数据库（SQL）开发，主导构建视觉模型训练所需的图像数据获取、清洗与标注管理模块，并负责核心技术文档撰写。</span>
+            <span class="lang-en">Developed backend service endpoints and SQL database modules, led the image acquisition and annotation module for vision model training, and authored core technical documentation.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">
+            <span class="lang-zh">基于实时视频流的智能检测系统研发方案</span>
+            <span class="lang-en">Real-Time Video Stream Intelligent Detection System</span>
+          </span>
+          <span class="entry-date">2024.10 – 2026.06</span>
+        </div>
+        <div class="entry-sub">
+          <span class="lang-zh">校级创业项目 · 目标检测模型微调与后端开发</span>
+          <span class="lang-en">University Entrepreneurship Project · Object Detection &amp; Backend Engineering</span>
+        </div>
+        <ul class="entry-bullets">
+          <li>
+            <span class="lang-zh">研发基于目标检测的实时视频流检测系统，完成视频流拉取、抽帧检测、结果标注合成与推流至浏览器端实时展示的完整链路。</span>
+            <span class="lang-en">Built an end-to-end real-time video violation detection pipeline covering stream ingestion, frame extraction, object detection, bounding-box rendering, and live browser streaming.</span>
+          </li>
+          <li>
+            <span class="lang-zh">负责训练数据集清洗、标注及预处理，基于 PyTorch 与 YOLOv5 开展目标检测模型微调与调优，并参与系统后端开发。</span>
+            <span class="lang-en">Handled dataset cleaning, annotation, and preprocessing; fine-tuned YOLOv5 models with PyTorch and participated in backend feature development.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>
+        <span class="lang-zh">专业技能</span>
+        <span class="lang-en">Skills</span>
+      </h2>
+      <div class="skills-grid">
+        <div class="skill-row">
+          <span class="lang-zh"><strong>编程语言与框架：</strong>熟练使用 Python、C++、SQL，熟悉 PyTorch 深度学习框架。</span>
+          <span class="lang-en"><strong>Languages &amp; Frameworks:</strong> Python, C++, SQL, PyTorch.</span>
+        </div>
+        <div class="skill-row">
+          <span class="lang-zh"><strong>算法与工程：</strong>NLP（提示学习、少样本学习）、图学习（图去噪与传播控制）、CV 目标检测（YOLOv5）、数据清洗标注管线及后端接口开发；日常使用 Codex 辅助科研与代码开发。</span>
+          <span class="lang-en"><strong>AI &amp; Engineering:</strong> NLP (Prompt &amp; Few-Shot Learning), Graph Learning (Denoising &amp; Propagation), Object Detection (YOLOv5), Data Cleaning/Annotation Pipelines, Backend Development; AI-assisted development with Codex.</span>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">C++</span>
+        <span class="tag">SQL</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">Few-Shot NLP</span>
+        <span class="tag">Graph Learning</span>
+        <span class="tag">YOLOv5</span>
+        <span class="tag">Data Pipeline</span>
+      </div>
+    </section>
+
+    <!-- Honors -->
+    <section id="honors">
+      <h2>
+        <span class="lang-zh">竞赛获奖与荣誉</span>
+        <span class="lang-en">Honors &amp; Awards</span>
+      </h2>
+      <ul class="honor-list">
+        <li>
+          <span>
+            <span class="lang-zh">美国大学生数学建模竞赛（MCM）— <strong>Meritorious Winner（M 奖）</strong></span>
+            <span class="lang-en">Mathematical Contest in Modeling (MCM) — <strong>Meritorious Winner</strong></span>
+          </span>
+          <span class="honor-date">2026.05</span>
+        </li>
+        <li>
+          <span>
+            <span class="lang-zh">中国高校计算机设计大赛 — 省级二等奖</span>
+            <span class="lang-en">Chinese Collegiate Computing Competition — Provincial Second Prize</span>
+          </span>
+          <span class="honor-date">2026.08</span>
+        </li>
+        <li>
+          <span>
+            <span class="lang-zh">美国大学生数学建模竞赛（MCM）— Honorable Mention（H 奖）</span>
+            <span class="lang-en">Mathematical Contest in Modeling (MCM) — Honorable Mention</span>
+          </span>
+          <span class="honor-date">2025.05</span>
+        </li>
+        <li>
+          <span>
+            <span class="lang-zh">山东省大学生物理创新竞赛 — 省级一等奖</span>
+            <span class="lang-en">Shandong Provincial Physics Innovation Competition — First Prize</span>
+          </span>
+          <span class="honor-date">2024.12</span>
+        </li>
+        <li>
+          <span>
+            <span class="lang-zh">综合优秀二等奖学金（两次）、校级优秀学生、社会工作奖、优秀共青团干部；班级班长（先进班集体）</span>
+            <span class="lang-en">Second-Class Comprehensive Scholarship (2×), Merit Student, Outstanding Student Leader; Class Monitor</span>
+          </span>
+          <span class="honor-date">2024 – 2026</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Sida Dai (戴思达)</span>
+    <span>2309060415@upc.edu.cn · Hosted on GitHub Pages</span>
+  </footer>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const btn = document.getElementById("langToggle");
+      const saved = localStorage.getItem("site-lang");
+
+      function setLang(lang) {
+        html.setAttribute("lang", lang);
+        localStorage.setItem("site-lang", lang);
+        btn.textContent = lang === "zh-CN" ? "English" : "中文";
+      }
+
+      setLang(saved === "en" ? "en" : "zh-CN");
+
+      btn.addEventListener("click", function () {
+        setLang(html.getAttribute("lang") === "zh-CN" ? "en" : "zh-CN");
+      });
+
+      const absBtn = document.getElementById("absBtn");
+      const absBox = document.getElementById("absBox");
+      if (absBtn && absBox) {
+        absBtn.addEventListener("click", function () {
+          absBox.classList.toggle("open");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
