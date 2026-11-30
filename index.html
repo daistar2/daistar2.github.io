@@ -457,8 +457,20 @@
     .honor-list li {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 16px;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .honor-list li.honor-expandable {
+      display: block;
+    }
+
+    .honor-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
 
     .honor-date {
@@ -739,50 +751,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Project 3: MCM 2026 -->
-      <div class="project-item">
-        <div class="entry-head">
-          <span class="entry-title">
-            <span class="lang-zh">月球基地不对称混动供应链双层优化建模（2026 美赛 M 奖）</span>
-            <span class="lang-en">Hybrid Lunar Base Supply Chain Bi-Level Optimization (MCM 2026 Meritorious Winner)</span>
-          </span>
-          <span class="entry-head-right">
-            <span class="entry-date">2026.05</span>
-            <button class="detail-btn" type="button" aria-expanded="false" data-target="proj-3">
-              <span class="lbl-open"><span class="lang-zh">详情 ▸</span><span class="lang-en">Details ▸</span></span>
-              <span class="lbl-close"><span class="lang-zh">收起 ▾</span><span class="lang-en">Hide ▾</span></span>
-            </button>
-          </span>
-        </div>
-        <div class="entry-sub">
-          <span class="lang-zh">2026 美国大学生数学建模竞赛 B 题</span>
-          <span class="lang-en">MCM 2026 Problem B</span>
-        </div>
-
-        <div class="project-detail" id="proj-3">
-          <ul class="entry-bullets" style="margin-top: 0;">
-            <li>
-              <span class="lang-zh">针对“2050 年向月球基地运输 1 亿吨物资”的资源调度问题，设计火箭与太空电梯协同的<strong>不对称混动供应链系统</strong>（火箭高成本换工期、电梯低运价降总成本）。</span>
-              <span class="lang-en">Designed an asymmetric hybrid rocket-and-space-elevator logistics system for transporting 100M tons of payload to a 2050 lunar base, balancing construction speed and total cost.</span>
-            </li>
-            <li>
-              <span class="lang-zh">提出<strong>时域分解双层混合优化框架</strong>：外层在连续时间域搜索候选工期，内层在给定工期约束下求解最低成本的设施组合与运力分配，构建完整的成本—时间帕累托前沿，相比纯火箭方案在同等工期下显著降低总成本。</span>
-              <span class="lang-en">Formulated a time-decomposed bi-level optimization framework (outer search over project duration, inner cost-minimization over facility mix and capacity allocation), deriving the full Time–Cost Pareto frontier with significant cost reduction over rocket-only baselines.</span>
-            </li>
-          </ul>
-
-          <div class="project-figure">
-            <figure class="fig-card">
-              <img src="assets/mcm_pareto.png" alt="Pareto Frontier Analysis: Time-Cost Trade-off" data-zoomable />
-              <figcaption>
-                <span class="lang-zh">成本—时间帕累托前沿分析：混动策略相比纯火箭方案在同等工期下显著降本（点击查看大图）</span>
-                <span class="lang-en">Time–Cost Pareto Frontier Analysis: Proposed Hybrid Strategy vs. Baseline Scenarios (Click to enlarge)</span>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Skills -->
@@ -820,12 +788,45 @@
         <span class="lang-en">Honors &amp; Awards</span>
       </h2>
       <ul class="honor-list">
-        <li>
-          <span>
-            <span class="lang-zh">美国大学生数学建模竞赛（MCM）— <strong>Meritorious Winner（M 奖）</strong></span>
-            <span class="lang-en">Mathematical Contest in Modeling (MCM) — <strong>Meritorious Winner</strong></span>
-          </span>
-          <span class="honor-date">2026.05</span>
+        <li class="honor-expandable">
+          <div class="honor-row">
+            <span>
+              <span class="lang-zh">美国大学生数学建模竞赛（MCM）— <strong>Meritorious Winner（M 奖）</strong></span>
+              <span class="lang-en">Mathematical Contest in Modeling (MCM) — <strong>Meritorious Winner</strong></span>
+            </span>
+            <span class="entry-head-right">
+              <span class="honor-date">2026.05</span>
+              <button class="detail-btn" type="button" aria-expanded="false" data-target="honor-mcm-2026">
+                <span class="lbl-open"><span class="lang-zh">详情 ▸</span><span class="lang-en">Details ▸</span></span>
+                <span class="lbl-close"><span class="lang-zh">收起 ▾</span><span class="lang-en">Hide ▾</span></span>
+              </button>
+            </span>
+          </div>
+          <div class="project-detail" id="honor-mcm-2026">
+            <div class="entry-sub" style="margin-top: 0; margin-bottom: 6px; font-weight: 500; color: #111827;">
+              <span class="lang-zh">2026 美国大学生数学建模竞赛 B 题：月球基地不对称混动供应链双层优化建模</span>
+              <span class="lang-en">MCM 2026 Problem B: Hybrid Lunar Base Supply Chain Bi-Level Optimization</span>
+            </div>
+            <ul class="entry-bullets" style="margin-top: 0;">
+              <li>
+                <span class="lang-zh">针对“2050 年向月球基地运输 1 亿吨物资”的资源调度问题，设计火箭与太空电梯协同的<strong>不对称混动供应链系统</strong>（火箭高成本换工期、电梯低运价降总成本）。</span>
+                <span class="lang-en">Designed an asymmetric hybrid rocket-and-space-elevator logistics system for transporting 100M tons of payload to a 2050 lunar base, balancing construction speed and total cost.</span>
+              </li>
+              <li>
+                <span class="lang-zh">提出<strong>时域分解双层混合优化框架</strong>：外层在连续时间域搜索候选工期，内层在给定工期约束下求解最低成本的设施组合与运力分配，构建完整的成本—时间帕累托前沿，相比纯火箭方案在同等工期下显著降低总成本。</span>
+                <span class="lang-en">Formulated a time-decomposed bi-level optimization framework (outer search over project duration, inner cost-minimization over facility mix and capacity allocation), deriving the full Time–Cost Pareto frontier with significant cost reduction over rocket-only baselines.</span>
+              </li>
+            </ul>
+            <div class="project-figure">
+              <figure class="fig-card">
+                <img src="assets/mcm_pareto.png" alt="Pareto Frontier Analysis: Time-Cost Trade-off" data-zoomable />
+                <figcaption>
+                  <span class="lang-zh">成本—时间帕累托前沿分析：混动策略相比纯火箭方案在同等工期下显著降本（点击查看大图）</span>
+                  <span class="lang-en">Time–Cost Pareto Frontier Analysis: Proposed Hybrid Strategy vs. Baseline Scenarios (Click to enlarge)</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
         </li>
         <li>
           <span>
