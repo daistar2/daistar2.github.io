@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sida Dai (戴思达)</title>
-  <meta name="description" content="Sida Dai (戴思达) - Academic & Engineering Homepage. Incoming M.S. Student at Nankai University." />
+  <meta name="description" content="Sida Dai (戴思达) - Personal Academic & Engineering Homepage. Incoming M.S. Student at Nankai University." />
   <style>
     :root {
       --bg: #ffffff;
@@ -17,7 +17,7 @@
       --accent-hover: #0f2544;
       --tag-bg: #f1f5f9;
       --tag-text: #334155;
-      --max-w: 800px;
+      --max-w: 820px;
     }
 
     * {
@@ -155,18 +155,8 @@
 
     .hero-bio {
       color: var(--text);
-      margin-bottom: 16px;
-      text-align: justify;
-    }
-
-    .status-note {
-      display: inline-block;
-      font-size: 13.5px;
-      color: var(--accent);
-      background: var(--surface);
-      border-left: 3px solid var(--accent);
-      padding: 6px 12px;
       margin-bottom: 18px;
+      text-align: justify;
     }
 
     .links-row {
@@ -205,7 +195,7 @@
 
     /* Sections */
     section {
-      padding-top: 30px;
+      padding-top: 32px;
     }
 
     h2 {
@@ -214,34 +204,14 @@
       font-weight: 700;
       color: #111827;
       padding-bottom: 7px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
       letter-spacing: 0.01em;
     }
 
-    /* News */
-    .news-list {
-      list-style: none;
-    }
-
-    .news-list li {
-      display: flex;
-      gap: 16px;
-      margin-bottom: 8px;
-      font-size: 14.5px;
-    }
-
-    .news-date {
-      flex-shrink: 0;
-      width: 72px;
-      color: var(--text-muted);
-      font-variant-numeric: tabular-nums;
-      font-weight: 500;
-    }
-
     /* Entries */
     .entry {
-      margin-bottom: 20px;
+      margin-bottom: 28px;
     }
 
     .entry:last-child {
@@ -258,7 +228,7 @@
 
     .entry-title {
       font-weight: 600;
-      font-size: 15.5px;
+      font-size: 15.8px;
       color: #111827;
     }
 
@@ -276,7 +246,7 @@
     }
 
     .entry-bullets {
-      margin-top: 7px;
+      margin-top: 8px;
       padding-left: 18px;
       color: var(--text);
       font-size: 14.5px;
@@ -286,64 +256,95 @@
       margin-bottom: 5px;
     }
 
-    /* Publication card (clean academic) */
-    .pub-title {
-      font-weight: 600;
-      font-size: 15.5px;
-      color: #111827;
-      line-height: 1.45;
-    }
-
-    .pub-authors {
-      font-size: 14px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    .pub-venue {
-      font-size: 13.5px;
-      color: var(--accent);
-      font-style: italic;
-      margin-top: 2px;
-    }
-
-    .pub-actions {
-      margin-top: 8px;
+    /* Project Visuals */
+    .project-split {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill-btn {
-      font-size: 12.5px;
-      padding: 2px 9px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      background: var(--surface);
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-family: inherit;
-    }
-
-    .pill-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .abstract-box {
-      display: none;
+      gap: 22px;
+      align-items: flex-start;
       margin-top: 10px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 13.8px;
-      color: var(--text-secondary);
-      line-height: 1.68;
     }
 
-    .abstract-box.open {
+    .project-split-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .project-split-media {
+      width: 220px;
+      flex-shrink: 0;
+    }
+
+    .project-gallery {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    .project-figure {
+      margin-top: 12px;
+    }
+
+    figure.fig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    figure.fig-card img {
+      width: 100%;
+      height: auto;
       display: block;
+      cursor: zoom-in;
+      transition: opacity 0.15s ease;
+    }
+
+    figure.fig-card img:hover {
+      opacity: 0.92;
+    }
+
+    .project-gallery figure.fig-card img {
+      height: 200px;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    figure.fig-card figcaption {
+      padding: 6px 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      text-align: center;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 6px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: #ffffff;
     }
 
     /* Skills */
@@ -411,13 +412,26 @@
     html[lang="zh-CN"] .lang-en { display: none !important; }
     html[lang="en"] .lang-zh { display: none !important; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 680px) {
       .hero {
         flex-direction: column-reverse;
         gap: 20px;
       }
       .hero-avatar {
         width: 104px;
+      }
+      .project-split {
+        flex-direction: column;
+      }
+      .project-split-media {
+        width: 100%;
+        max-width: 300px;
+      }
+      .project-gallery {
+        grid-template-columns: 1fr;
+      }
+      .project-gallery figure.fig-card img {
+        height: auto;
       }
       .nav-links {
         gap: 12px;
@@ -445,19 +459,19 @@
           <span class="lang-zh">教育背景</span>
           <span class="lang-en">Education</span>
         </a>
-        <a href="#research">
-          <span class="lang-zh">科研经历</span>
-          <span class="lang-en">Research</span>
-        </a>
         <a href="#projects">
           <span class="lang-zh">项目经历</span>
           <span class="lang-en">Projects</span>
+        </a>
+        <a href="#skills" class="hide-sm">
+          <span class="lang-zh">专业技能</span>
+          <span class="lang-en">Skills</span>
         </a>
         <a href="#honors" class="hide-sm">
           <span class="lang-zh">荣誉获奖</span>
           <span class="lang-en">Honors</span>
         </a>
-        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN / 中文</button>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">English</button>
       </nav>
     </div>
   </header>
@@ -477,10 +491,10 @@
         </div>
 
         <p class="hero-bio lang-zh">
-          我是戴思达，目前就读于中国石油大学（华东）理学院数据科学与大数据技术（理科实验班），已获推免资格将于 2027 年 9 月入学<strong>南开大学计算机学院</strong>攻读硕士学位（师从<strong>温延龙教授</strong>）。本科期间曾加入网络空间安全新技术团队，跟随刘建航副教授开展科研训练。研究与工程兴趣集中在<strong>大语言模型（LLM）、自然语言处理、知识工程与信息检索（RAG）、AI Agent 与数据挖掘</strong>等方向。
+          我是戴思达，目前就读于中国石油大学（华东）理学院数据科学与大数据技术（理科实验班），已获推免资格将于 2027 年 9 月入学<strong>南开大学计算机学院</strong>攻读硕士学位（师从<strong>温延龙教授</strong>）。本科期间加入网络空间安全新技术团队，跟随刘建航副教授开展科研训练。研究与工程兴趣集中在<strong>大语言模型（LLM）、自然语言处理、知识工程与信息检索（RAG）、AI Agent 与数据挖掘</strong>等方向。
         </p>
         <p class="hero-bio lang-en">
-          I am a senior undergraduate in Data Science and Big Data Technology (Honors Experimental Class) at China University of Petroleum (East China), and an incoming Master's student in the <strong>College of Computer Science at Nankai University</strong> (starting Sept. 2027, advised by <strong>Prof. Yanlong Wen</strong>). Previously, I conducted undergraduate research in the Network &amp; Cyberspace Security New Technology Group under Assoc. Prof. Jianhang Liu. My research and engineering interests focus on <strong>Large Language Models (LLMs), Natural Language Processing, Knowledge Engineering &amp; Information Retrieval (RAG), AI Agents, and Data Mining</strong>.
+          I am a senior undergraduate in Data Science and Big Data Technology (Honors Experimental Class) at China University of Petroleum (East China), and an incoming Master's student in the <strong>College of Computer Science at Nankai University</strong> (starting Sept. 2027, advised by <strong>Prof. Yanlong Wen</strong>). During my undergraduate studies, I received research training in the Network &amp; Cyberspace Security New Technology Group under Assoc. Prof. Jianhang Liu. My research and engineering interests focus on <strong>Large Language Models (LLMs), Natural Language Processing, Knowledge Engineering &amp; Information Retrieval (RAG), AI Agents, and Data Mining</strong>.
         </p>
 
         <div class="links-row">
@@ -540,57 +554,6 @@
       </div>
     </section>
 
-    <!-- Research -->
-    <section id="research">
-      <h2>
-        <span class="lang-zh">科研经历</span>
-        <span class="lang-en">Research</span>
-      </h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <span class="pub-title">Silence is Golden: Selective Propagation via Silent Nodes for Few-Shot Fake News Detection</span>
-          <span class="entry-date">2025.09 – <span class="lang-zh">至今</span><span class="lang-en">Present</span></span>
-        </div>
-        <div class="pub-authors">
-          <strong>Sida Dai</strong> et al. ·
-          <span class="lang-zh">网络空间安全新技术团队（导师：刘建航副教授）</span>
-          <span class="lang-en">Network &amp; Cyberspace Security New Technology Group (Advisor: Assoc. Prof. Jianhang Liu)</span>
-        </div>
-        <div class="pub-venue">
-          <span class="lang-zh">拟投稿 ACL ARR</span>
-          <span class="lang-en">Manuscript in preparation for ACL ARR</span>
-        </div>
-
-        <ul class="entry-bullets">
-          <li>
-            <span class="lang-zh">针对极低资源下提示学习易受语义模糊与标签词偏差影响产生高噪声伪标签、且传统全图软标签传播导致噪声沿图拓扑级联放大的问题，提出基于锚点双种子集成的选择性传播框架 <strong>SPADE</strong>。</span>
-            <span class="lang-en">Proposed <strong>SPADE</strong> (Selective Propagation via Anchor-based Dual-seed Ensemble) to address high-noise pseudo-labels in few-shot prompt learning and cascading error amplification in full-graph soft-label propagation.</span>
-          </li>
-          <li>
-            <span class="lang-zh">将社交图结构用于噪声过滤与传播控制，利用双种子集成估计预测不确定性并结合类平衡 Top-K 筛选高置信度锚点节点；设计<strong>节点静默机制（Silent Nodes）</strong>，将未通过筛选的节点信号归零并仅参与被动信息聚合，从拓扑层面阻断噪声主动传播。</span>
-            <span class="lang-en">Repurposed social graph topology for noise filtering via dual-seed uncertainty estimation and class-balanced Top-K anchor selection, introducing <strong>Silent Nodes</strong> that zero out unverified signals to block active noise propagation while retaining passive aggregation.</span>
-          </li>
-          <li>
-            <span class="lang-zh">基于 PyTorch 在 PolitiFact、GossipCop 与 FANG 数据集上完成对比和消融实验，在 <strong>GossipCop 16-shot 设定下将准确率由 66.29% 提升至 83.81%（+17.52%）</strong>。</span>
-            <span class="lang-en">Evaluated on PolitiFact, GossipCop, and FANG with PyTorch; improved accuracy on <strong>GossipCop (16-shot) from 66.29% to 83.81% (+17.52%)</strong>.</span>
-          </li>
-        </ul>
-
-        <div class="pub-actions">
-          <button class="pill-btn" type="button" id="absBtn">
-            <span class="lang-zh">展开摘要</span>
-            <span class="lang-en">Abstract</span>
-          </button>
-        </div>
-
-        <div class="abstract-box" id="absBox">
-          <span class="lang-zh">极低资源条件下的提示学习虚假新闻检测易受语义模糊性与标签词偏差影响，导致初始伪标签存在大量噪声；传统基于图神经网络或软标签传播的增强方法对全图节点进行无差别传播，使初始预测误差沿社交图拓扑级联放大。本研究提出 SPADE 框架，以“质量重于数量”为核心原则，通过双种子集成量化预测不确定性，结合类平衡 Top-K 策略遴选高置信度锚点节点，并对低置信度节点施加静默机制，使其仅被动接收邻居聚合信息而不再向外扩散噪声，在多个公开虚假新闻基准数据集上取得了显著的性能提升。</span>
-          <span class="lang-en">Few-shot prompt-based fake news detection suffers from severe pseudo-label noise caused by semantic ambiguity and verbalizer bias. Conventional graph-enhanced propagation methods diffuse soft labels across all nodes indiscriminately, causing initial prediction errors to cascade through the social graph topology. We propose SPADE (Selective Propagation via Anchor-based Dual-seed Ensemble), which treats graph structure as a noise-filtering and propagation-control mechanism. By estimating prediction uncertainty via dual-seed ensembling and selecting class-balanced high-confidence anchors while silencing uncertain nodes during propagation, SPADE blocks active error diffusion and achieves substantial accuracy gains across PolitiFact, GossipCop, and FANG.</span>
-        </div>
-      </div>
-    </section>
-
     <!-- Projects -->
     <section id="projects">
       <h2>
@@ -598,6 +561,7 @@
         <span class="lang-en">Selected Projects</span>
       </h2>
 
+      <!-- Project 1 -->
       <div class="entry">
         <div class="entry-head">
           <span class="entry-title">
@@ -612,38 +576,113 @@
         </div>
         <ul class="entry-bullets">
           <li>
-            <span class="lang-zh">参与青岛市食品安全后厨监测与数据分析平台建设，基于监控视频流与机器视觉算法自动识别并抓拍未佩戴口罩、违规吸烟等异常行为，实现异常识别、实时预警与企业整改闭环管理。</span>
-            <span class="lang-en">Contributed to a municipal food-safety kitchen monitoring platform using live video streams and computer vision to detect violations (e.g., missing masks, smoking) with real-time alerts and remediation tracking.</span>
+            <span class="lang-zh">服务青岛市市场监督管理局食品安全监管需求，基于明厨亮灶监控视频流与机器视觉算法，自动识别并抓拍后厨未佩戴口罩、未戴帽子、违规吸烟、打电话等风险线索，实现风险分级预警与企业无感整改闭环。</span>
+            <span class="lang-en">Built for Qingdao Municipal Market Supervision Administration to monitor commercial kitchens via live video streams and computer vision, detecting safety violations (e.g., missing masks/hats, smoking, phone use) with tiered risk alerts and closed-loop remediation tracking.</span>
           </li>
           <li>
-            <span class="lang-zh">负责平台部分后端业务接口及数据库（SQL）开发，主导构建视觉模型训练所需的图像数据获取、清洗与标注管理模块，并负责核心技术文档撰写。</span>
-            <span class="lang-en">Developed backend service endpoints and SQL database modules, led the image acquisition and annotation module for vision model training, and authored core technical documentation.</span>
+            <span class="lang-zh">负责平台部分后端业务接口及数据库（SQL）开发，主导构建视觉模型训练所需的图像数据获取、清洗与标注管理模块，并完成相关核心技术文档撰写。</span>
+            <span class="lang-en">Developed backend service APIs and SQL database modules, led the image acquisition and annotation management module for vision model training, and authored core technical documentation.</span>
           </li>
         </ul>
+
+        <div class="project-gallery">
+          <figure class="fig-card">
+            <img src="assets/food_safety_dashboard.jpg" alt="Food Safety Supervision Dashboard" data-zoomable />
+            <figcaption>
+              <span class="lang-zh">食品安全监管可视化大屏：AI 风险线索分析与闭环整改跟踪（点击查看大图）</span>
+              <span class="lang-en">Supervision Dashboard: AI Risk Cue Analysis &amp; Remediation Tracking (Click to enlarge)</span>
+            </figcaption>
+          </figure>
+          <figure class="fig-card">
+            <img src="assets/food_safety_scene.png" alt="Internet + AI Kitchen Supervision Scene" data-zoomable />
+            <figcaption>
+              <span class="lang-zh">“互联网+AI 监管”后厨多点位感知与调度场景</span>
+              <span class="lang-en">"Internet + AI" Multi-Sensor Kitchen Supervision</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
+      <!-- Project 2 -->
       <div class="entry">
         <div class="entry-head">
           <span class="entry-title">
-            <span class="lang-zh">基于实时视频流的智能检测系统研发方案</span>
-            <span class="lang-en">Real-Time Video Stream Intelligent Detection System</span>
+            <span class="lang-zh">基于实时视频流的智能违规检测系统</span>
+            <span class="lang-en">Real-Time Video Stream Intelligent Violation Detection System</span>
           </span>
           <span class="entry-date">2024.10 – 2026.06</span>
         </div>
         <div class="entry-sub">
-          <span class="lang-zh">校级创业项目 · 目标检测模型微调与后端开发</span>
-          <span class="lang-en">University Entrepreneurship Project · Object Detection &amp; Backend Engineering</span>
+          <span class="lang-zh">大学生创新创业项目 · 目标检测模型微调与多路视频流后端实现</span>
+          <span class="lang-en">University Innovation Project · YOLOv5 Fine-Tuning &amp; Multi-Stream Backend</span>
+        </div>
+
+        <div class="project-split">
+          <div class="project-split-text">
+            <ul class="entry-bullets" style="margin-top: 2px;">
+              <li>
+                <span class="lang-zh"><strong>端到端实时检测链路：</strong>针对人工盯屏难以持续覆盖多路监控的问题，搭建“摄像头视频流输入 → FFmpeg 解码抽帧 → YOLOv5 目标检测 → 违规标注合成 → HLS 推流展示 → 告警入库”完整原型系统，支持未戴口罩、未戴安全帽等违规行为实时识别。</span>
+                <span class="lang-en"><strong>End-to-End Pipeline:</strong> Built a real-time multi-camera detection prototype covering live stream ingestion, FFmpeg decoding, YOLOv5 detection, bounding-box rendering, HLS browser streaming, and alert archiving.</span>
+              </li>
+              <li>
+                <span class="lang-zh"><strong>动态续流与多线程接入：</strong>针对监控 M3U8 地址时效性问题，设计后台定时线程每 270 秒自动刷新地址并通知主线程无感切换输入流；每路摄像头分配独立分析线程，支持多路并发分析。</span>
+                <span class="lang-en"><strong>Continuous Multi-Stream Processing:</strong> Designed a background thread refreshing expiring M3U8 stream URLs every 270s for seamless stream switching, with dedicated per-camera analysis threads for concurrent processing.</span>
+              </li>
+              <li>
+                <span class="lang-zh"><strong>事件级去重归并与实时推送：</strong>按“摄像头 + 违规类型”对连续违规帧进行事件归并，避免逐帧重复告警；违规消失超 5 秒后自动结束事件并存档证据截图至数据库，通过 Socket.IO 实时通知前端。</span>
+                <span class="lang-en"><strong>Event-Level Deduplication &amp; Push:</strong> Aggregated consecutive violation frames by camera and violation type to eliminate duplicate alerts, archiving evidence after a 5-second timeout and pushing live updates via Socket.IO.</span>
+              </li>
+              <li>
+                <span class="lang-zh"><strong>数据与模型微调：</strong>负责数据集清洗、标注及预处理，基于 PyTorch 与 YOLOv5 开展目标检测模型微调优化，并参与后端核心功能开发。</span>
+                <span class="lang-en"><strong>Data &amp; Model Fine-Tuning:</strong> Led dataset cleaning, annotation, and preprocessing; fine-tuned YOLOv5 with PyTorch and implemented core backend services.</span>
+              </li>
+            </ul>
+          </div>
+          <div class="project-split-media">
+            <figure class="fig-card">
+              <img src="assets/video_pipeline.png" alt="Video Stream Processing Pipeline" data-zoomable />
+              <figcaption>
+                <span class="lang-zh">实时视频流处理流程（点击放大）</span>
+                <span class="lang-en">Video Stream Pipeline (Click to zoom)</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: MCM 2026 -->
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">
+            <span class="lang-zh">月球基地不对称混动供应链双层优化建模（2026 美赛 M 奖）</span>
+            <span class="lang-en">Hybrid Lunar Base Supply Chain Bi-Level Optimization (MCM 2026 Meritorious Winner)</span>
+          </span>
+          <span class="entry-date">2026.02 – 2026.05</span>
+        </div>
+        <div class="entry-sub">
+          <span class="lang-zh">2026 美国大学生数学建模竞赛 B 题 · 数学建模与帕累托优化求解</span>
+          <span class="lang-en">MCM 2026 Problem B · Mathematical Modeling &amp; Pareto Optimization</span>
         </div>
         <ul class="entry-bullets">
           <li>
-            <span class="lang-zh">研发基于目标检测的实时视频流检测系统，完成视频流拉取、抽帧检测、结果标注合成与推流至浏览器端实时展示的完整链路。</span>
-            <span class="lang-en">Built an end-to-end real-time video violation detection pipeline covering stream ingestion, frame extraction, object detection, bounding-box rendering, and live browser streaming.</span>
+            <span class="lang-zh">针对“2050 年向月球基地运输 1 亿吨物资”的资源调度问题，设计火箭与太空电梯协同的<strong>不对称混动供应链系统</strong>（火箭高成本换工期、电梯低运价降总成本）。</span>
+            <span class="lang-en">Designed an asymmetric hybrid rocket-and-space-elevator logistics system for transporting 100M tons of payload to a 2050 lunar base, balancing construction speed and total cost.</span>
           </li>
           <li>
-            <span class="lang-zh">负责训练数据集清洗、标注及预处理，基于 PyTorch 与 YOLOv5 开展目标检测模型微调与调优，并参与系统后端开发。</span>
-            <span class="lang-en">Handled dataset cleaning, annotation, and preprocessing; fine-tuned YOLOv5 models with PyTorch and participated in backend feature development.</span>
+            <span class="lang-zh">提出<strong>时域分解双层混合优化框架</strong>：外层在连续时间域搜索候选工期，内层在给定工期约束下求解最低成本的设施组合与运力分配，构建完整的成本—时间帕累托前沿，相比纯火箭方案在同等工期下显著降低总成本。</span>
+            <span class="lang-en">Formulated a time-decomposed bi-level optimization framework (outer search over project duration, inner cost-minimization over facility mix and capacity allocation), deriving the full Time–Cost Pareto frontier with significant cost reduction over rocket-only baselines.</span>
           </li>
         </ul>
+
+        <div class="project-figure">
+          <figure class="fig-card">
+            <img src="assets/mcm_pareto.png" alt="Pareto Frontier Analysis: Time-Cost Trade-off" data-zoomable />
+            <figcaption>
+              <span class="lang-zh">成本—时间帕累托前沿分析：混动策略相比纯火箭方案在同等工期下显著降本（点击查看大图）</span>
+              <span class="lang-en">Time–Cost Pareto Frontier Analysis: Proposed Hybrid Strategy vs. Baseline Scenarios (Click to enlarge)</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -659,8 +698,8 @@
           <span class="lang-en"><strong>Languages &amp; Frameworks:</strong> Python, C++, SQL, PyTorch.</span>
         </div>
         <div class="skill-row">
-          <span class="lang-zh"><strong>算法与工程：</strong>NLP（提示学习、少样本学习）、图学习（图去噪与传播控制）、CV 目标检测（YOLOv5）、数据清洗标注管线及后端接口开发；日常使用 Codex 辅助科研与代码开发。</span>
-          <span class="lang-en"><strong>AI &amp; Engineering:</strong> NLP (Prompt &amp; Few-Shot Learning), Graph Learning (Denoising &amp; Propagation), Object Detection (YOLOv5), Data Cleaning/Annotation Pipelines, Backend Development; AI-assisted development with Codex.</span>
+          <span class="lang-zh"><strong>AI 与工程实践：</strong>具备机器学习/NLP/目标检测（YOLOv5）模型训练与微调经验，熟悉 FFmpeg/HLS 视频流处理、数据清洗标注管线及后端接口开发；日常使用 Codex 辅助科研与代码开发。</span>
+          <span class="lang-en"><strong>AI &amp; Engineering:</strong> Machine Learning, NLP, Object Detection (YOLOv5), FFmpeg/HLS Video Streaming, Data Cleaning &amp; Annotation Pipelines, Backend Development; AI-assisted development with Codex.</span>
         </div>
       </div>
       <div class="tags">
@@ -668,9 +707,9 @@
         <span class="tag">C++</span>
         <span class="tag">SQL</span>
         <span class="tag">PyTorch</span>
-        <span class="tag">Few-Shot NLP</span>
-        <span class="tag">Graph Learning</span>
+        <span class="tag">NLP / LLM</span>
         <span class="tag">YOLOv5</span>
+        <span class="tag">FFmpeg / HLS</span>
         <span class="tag">Data Pipeline</span>
       </div>
     </section>
@@ -726,6 +765,11 @@
     <span>2309060415@upc.edu.cn · Hosted on GitHub Pages</span>
   </footer>
 
+  <!-- Lightbox modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="Preview" />
+  </div>
+
   <script>
     (function () {
       const html = document.documentElement;
@@ -744,13 +788,26 @@
         setLang(html.getAttribute("lang") === "zh-CN" ? "en" : "zh-CN");
       });
 
-      const absBtn = document.getElementById("absBtn");
-      const absBox = document.getElementById("absBox");
-      if (absBtn && absBox) {
-        absBtn.addEventListener("click", function () {
-          absBox.classList.toggle("open");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      document.querySelectorAll("img[data-zoomable]").forEach(function (img) {
+        img.addEventListener("click", function () {
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add("open");
+          lightbox.setAttribute("aria-hidden", "false");
         });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
       }
+
+      lightbox.addEventListener("click", closeLightbox);
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeLightbox();
+      });
     })();
   </script>
 </body>
